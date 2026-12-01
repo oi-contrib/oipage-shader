@@ -1,4 +1,4 @@
-import type { Token, TokenizeFn } from "./index";
+import type { Token, TokenizeFn } from "./index.js";
 
 /**
  * 各语言暴露给 tokenize() 的可选 colors 字段。
@@ -30,6 +30,18 @@ export interface JavascriptColors {
     funName?: string;
     execName?: string;
 }
+
+export interface TypeScriptColors extends JavascriptColors {
+    type?: string;
+}
+
+export interface JsxColors extends TypeScriptColors {
+    tag?: string;
+    attrKey?: string;
+    attrValue?: string;
+}
+
+export interface TsxColors extends JsxColors {}
 
 export interface PythonColors {
     text?: string;
@@ -80,7 +92,8 @@ export interface SqlColors {
 }
 
 export type AnyColors =
-    | HtmlColors | CssColors | JavascriptColors | PythonColors
+    | HtmlColors | CssColors | JavascriptColors | TypeScriptColors | JsxColors | TsxColors
+    | PythonColors
     | JsonColors | JavaColors | GoColors | CColors | KotlinColors
     | ShellColors | SqlColors
     | Record<string, string | undefined>;

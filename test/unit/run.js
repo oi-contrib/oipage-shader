@@ -13,6 +13,9 @@ import "./comment.spec.js";
 
 import "./langs/css.spec.js";
 import "./langs/javascript.spec.js";
+import "./langs/typescript.spec.js";
+import "./langs/jsx.spec.js";
+import "./langs/tsx.spec.js";
 import "./langs/python.spec.js";
 import "./langs/json.spec.js";
 import "./langs/java.spec.js";

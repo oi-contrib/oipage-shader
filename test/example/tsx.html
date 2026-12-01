@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>tsx · 示例</title>
+    <style>
+        body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 auto; max-width: 860px; padding: 24px; }
+        h3 { margin-top: 0; }
+        h4 { margin: 22px 0 8px; color: #57606a; font-size: 14px; }
+        pre { background: #f6f8fa; padding: 14px; border-radius: 6px; line-height: 1.6; }
+        a { color: #1e50b3; }
+    </style>
+</head>
+<body>
+    <h3>tsx · 示例</h3>
+    <p>覆盖：TSX 组件、属性类型注解、泛型箭头函数、条件表达式，以及 JSX 与类型语法混写等更多情况。</p>
+
+    <h4>基础用法</h4>
+    <pre tag="tsx">import React from &quot;react&quot;;
+import type { ReactNode } from &quot;react&quot;;
+
+interface Props {
+    title: string;
+    count?: number;
+    children?: ReactNode;
+}
+
+export function Card ({ title, count = 0, children }: Props) {
+    const items: string[] = [&quot;a&quot;, &quot;b&quot;];
+    const active = count &gt; 0 &amp;&amp; count &lt; 10;
+    return (
+        &lt;section className={active ? &quot;card active&quot; : &quot;card&quot;}&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;p&gt;共 {count} 项，{items.length} 组&lt;/p&gt;
+            {children}
+            {/* 泛型箭头函数不应被当成标签 */}
+            {items.map((item) =&gt; &lt;span key={item}&gt;{item}&lt;/span&gt;)}
+        &lt;/section&gt;
+    );
+}
+
+const identity = &lt;T,&gt;(value: T): T =&gt; value;
+const isSmall = count &lt; 10;</pre>
+
+    <h4>更多情况</h4>
+    <pre tag="tsx">interface TodoItem {
+    text: string;
+    done: boolean;
+}
+
+const Todo = ({ done, text }: TodoItem) =&gt; (
+    &lt;label className={done ? &quot;done&quot; : &quot;todo&quot;}&gt;
+        &lt;input type=&quot;checkbox&quot; checked={done} readOnly /&gt;
+        {text}
+    &lt;/label&gt;
+);
+
+export function List ({ items }: { items: TodoItem[] }) {
+    if (items.length === 0) return &lt;p&gt;暂无数据&lt;/p&gt;;
+    return (
+        &lt;ul&gt;
+            {items.map((item) =&gt; (
+                &lt;li key={item.text}&gt;
+                    &lt;Todo {...item} /&gt;
+                &lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}</pre>
+
+    <p><a href="./index.html">← 返回示例入口</a></p>
+
+    <script src="../../dist/shader.js"></script>
+    <script>
+        Shader.shader();
+    </script>
+</body>
+</html>

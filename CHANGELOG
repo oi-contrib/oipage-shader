@@ -2,3 +2,14 @@ v0.1.0:
     date:2026-10-27
     changes:
       - 初始化版本
+v0.2.0:
+    date:2026-12-01
+    changes:
+      - 修复bug
+        1、修正 main、module、exports 与类型声明，CommonJS 的 require 方式恢复可用
+      - 优化改造
+        1、抽取 JavaScript 家族共享词法器（src/langs/_script.js）
+        2、规范发布出口
+      - 新增功能
+        1、新增对typescript、tsx、jsx的支持
+        2、新增 ESM / CJS 双产物

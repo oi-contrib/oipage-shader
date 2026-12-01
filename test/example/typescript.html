@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>typescript · 示例</title>
+    <style>
+        body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 auto; max-width: 860px; padding: 24px; }
+        h3 { margin-top: 0; }
+        h4 { margin: 22px 0 8px; color: #57606a; font-size: 14px; }
+        pre { background: #f6f8fa; padding: 14px; border-radius: 6px; line-height: 1.6; }
+        a { color: #1e50b3; }
+    </style>
+</head>
+<body>
+    <h3>typescript · 示例</h3>
+    <p>覆盖：接口/类型别名/泛型/联合类型/枚举、async/await、类型断言，以及装饰器、泛型约束等更多情况。</p>
+
+    <h4>基础用法</h4>
+    <pre tag="typescript">// 单行注释
+/* 块注释 */
+import type { User } from &quot;./types&quot;;
+
+export interface Config&lt;T extends object = object&gt; {
+    readonly name: string;
+    version?: number;
+    extra: Record&lt;string, unknown&gt; | null;
+}
+
+type Pair&lt;T&gt; = [T, T];
+
+export async function load (id: number): Promise&lt;User | undefined&gt; {
+    const url: string = `/api/users/${id}`;
+    const res = await fetch(url);
+    const data = (await res.json()) as unknown as User;
+    const flags: boolean[] = [true, false];
+    return data ?? undefined;
+}
+
+enum Mode {
+    Simple = &quot;simple&quot;,
+    Strict = &quot;strict&quot;
+}</pre>
+
+    <h4>更多情况</h4>
+    <pre tag="typescript">@Entity()
+class Repo {
+    private cache: Map&lt;string, Item&gt; = new Map();
+
+    static create (): Repo {
+        return new Repo();
+    }
+}
+
+const pick = &lt;T extends { id: number }&gt;(list: T[], key: keyof T): T | undefined =&gt;
+    list.find((item) =&gt; item[key] !== undefined);
+
+export type Result&lt;T&gt; = { ok: true; data: T } | { ok: false; error: Error };
+
+const fn = (value: unknown): void =&gt; {
+    const text = typeof value === &quot;string&quot; ? value : String(value);
+    console.log(text);
+};</pre>
+
+    <p><a href="./index.html">← 返回示例入口</a></p>
+
+    <script src="../../dist/shader.js"></script>
+    <script>
+        Shader.shader();
+    </script>
+</body>
+</html>

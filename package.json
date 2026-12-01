@@ -1,25 +1,36 @@
 {
   "name": "@oipage/shader",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "一个简单小巧的代码着色库",
-  "main": "./dist/shader.min.js",
-  "module": "./src/index.js",
+  "main": "./dist/shader.cjs",
+  "module": "./dist/shader.esm.js",
+  "types": "./types/index.d.cts",
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
-      "import": "./src/index.js",
-      "require": "./dist/shader.min.js"
-    }
+      "import": {
+        "types": "./types/index.d.ts",
+        "default": "./dist/shader.esm.js"
+      },
+      "require": {
+        "types": "./types/index.d.cts",
+        "default": "./dist/shader.cjs"
+      },
+      "default": "./dist/shader.esm.js"
+    },
+    "./package.json": "./package.json"
   },
-  "typings": "./types/index.d.ts",
+  "unpkg": "./dist/shader.min.js",
+  "jsdelivr": "./dist/shader.min.js",
   "files": [
     "src",
     "dist",
     "types",
     "README.md",
-    "docs",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG",
+    ".mailmap",
+    "package.json"
   ],
   "scripts": {
     "start": "npm install && npm run dev",

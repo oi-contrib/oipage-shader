@@ -1,6 +1,9 @@
 import html from "./html.js";
 import css from "./css.js";
 import javascript from "./javascript.js";
+import typescript from "./typescript.js";
+import jsx from "./jsx.js";
+import tsx from "./tsx.js";
 import python from "./python.js";
 import json from "./json.js";
 import java from "./java.js";
@@ -15,6 +18,9 @@ const byId = Object.assign(Object.create(null), {
     html,
     css,
     javascript, js: javascript,
+    typescript, ts: typescript,
+    jsx,
+    tsx,
     python, py: python,
     json,
     java,

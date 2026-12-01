@@ -1,5 +1,5 @@
-import type { LangHandler, AnyColors } from "./langs";
-import type { Render } from "./core";
+import type { LangHandler, AnyColors } from "./langs.js";
+import type { Render } from "./core.js";
 
 export interface Token {
     color: string;
@@ -54,4 +54,4 @@ export interface Shader {
 
 declare const Shader: Shader;
 export default Shader;
-export { LangHandler, AnyColors, Token, TokenizeFn, ColorPalette, Render };
+export type { LangHandler, AnyColors, Render };

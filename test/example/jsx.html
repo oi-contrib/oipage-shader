@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>jsx · 示例</title>
+    <style>
+        body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 auto; max-width: 860px; padding: 24px; }
+        h3 { margin-top: 0; }
+        h4 { margin: 22px 0 8px; color: #57606a; font-size: 14px; }
+        pre { background: #f6f8fa; padding: 14px; border-radius: 6px; line-height: 1.6; }
+        a { color: #1e50b3; }
+    </style>
+</head>
+<body>
+    <h3>jsx · 示例</h3>
+    <p>覆盖：标签/属性/表达式/自闭合/片段（Fragment），以及嵌套组件、列表渲染等更多情况。</p>
+
+    <h4>基础用法</h4>
+    <pre tag="jsx">import React from &quot;react&quot;;
+
+function Item ({ title, count = 0 }) {
+    const tags = [&quot;a&quot;, &quot;b&quot;];
+    return (
+        &lt;li className=&quot;item&quot; data-count={count}&gt;
+            &lt;strong&gt;{title}&lt;/strong&gt;
+            &lt;span&gt;{count + 1} 条&lt;/span&gt;
+            {tags.map((tag) =&gt; &lt;em key={tag}&gt;{tag}&lt;/em&gt;)}
+        &lt;/li&gt;
+    );
+}
+
+export default function List () {
+    return (
+        &lt;&gt;
+            &lt;Item title=&quot;one&quot; count={1} /&gt;
+            &lt;Item title=&quot;two&quot; /&gt;
+            {/* 空列表 */}
+        &lt;/&gt;
+    );
+}</pre>
+
+    <h4>更多情况</h4>
+    <pre tag="jsx">const Todo = ({ done, text }) =&gt; (
+    &lt;label className={done ? &quot;done&quot; : &quot;todo&quot;}&gt;
+        &lt;input type=&quot;checkbox&quot; checked={done} readOnly /&gt;
+        {text}
+    &lt;/label&gt;
+);
+
+function List ({ items }) {
+    if (items.length === 0) return &lt;p&gt;暂无数据&lt;/p&gt;;
+    return (
+        &lt;ul&gt;
+            {items.map((item, index) =&gt; (
+                &lt;li key={index + &quot;-&quot; + item.text}&gt;
+                    &lt;Todo done={item.done} text={item.text} /&gt;
+                &lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+
+const total = a &lt; b ? 1 : 2;</pre>
+
+    <p><a href="./index.html">← 返回示例入口</a></p>
+
+    <script src="../../dist/shader.js"></script>
+    <script>
+        Shader.shader();
+    </script>
+</body>
+</html>

@@ -29,8 +29,8 @@
 
 ## 特性
 
-- 零依赖、体积小，同时提供 UMD 与 ES Module 两种使用方式
-- 开箱内置 `html`、`css`、`javascript`、`python`、`json`、`java`、`go`、`c`、`kotlin`、`shell`、`sql` 等语言
+- 零依赖、体积小，同时提供 UMD、ES Module 与 CommonJS 三种使用方式
+- 开箱内置 14 种语言：`html`、`css`、`javascript`、`typescript`、`jsx`、`tsx`、`python`、`json`、`java`、`go`、`c`、`kotlin`、`shell`、`sql`
 - 颜色可完全自定义，不绑定任何样式/主题
 - 支持通过 `registerLangHandler` 扩展新语言
 - 提供完整的 TypeScript 类型声明
@@ -62,7 +62,13 @@ npm install --save @oipage/shader
 Shader.shader(document.getElementById("container"));
 ```
 
-### ES Module / Node
+`tag` 的取值是内置语言 id 或其别名，例如 `typescript` / `ts`、`tsx`、`jsx`。在 `<pre>` 里书写 JSX 时，标签的 `<` 和 `>` 需要转义成 `&lt;` / `&gt;`，否则会被浏览器当成真实标签解析：
+
+```html
+<pre tag="tsx">const Title = ({ text }: { text: string }) =&gt; &lt;h1&gt;{text}&lt;/h1&gt;;</pre>
+```
+
+### ES Module
 
 ```js
 import Shader from "@oipage/shader";
@@ -74,6 +80,16 @@ const html = Shader.toHTML("javascript", "const a = 1;");
 Shader.tokenize("javascript", "const a = 1;");
 // => [{ color: "#ff0000", content: "const " }, { color: "#000000", content: "a = 1;" }, ...]
 ```
+
+### CommonJS
+
+```js
+const Shader = require("@oipage/shader");
+
+const html = Shader.toHTML("typescript", "const a: number = 1;");
+```
+
+三种引入方式由同一份源码构建，API 完全一致：`import` 使用 `dist/shader.esm.js`，`require` 使用 `dist/shader.cjs`，浏览器 `<script>` 使用 `dist/shader.js`。
 
 ## 核心 API
 
@@ -101,16 +117,16 @@ test/example/<lang>.html     # 各语言示例（含「基础用法」与「更�
 
 ## 更多文档
 
-- [docs/api.md](./docs/api.md) — API 详解、颜色配置、token 结构、扩展新语言
-- [docs/lang.md](./docs/lang.md) — 各语言默认颜色键一览
+- [docs/api.md](./docs/api.md) — API 详解、内置语言列表、颜色配置、token 结构、扩展新语言
+- [docs/lang.md](./docs/lang.md) — 各语言默认颜色键，以及 TypeScript / JSX / TSX 的着色说明
 
 ## 开发
 
 ```bash
 npm install
 
-npm run dev     # 监听构建，自动产出 dist/shader.js
-npm run build   # 产出 dist/shader.js、dist/shader.min.js
+npm run dev     # 监听构建，产出 dist/shader.js、dist/shader.esm.js、dist/shader.cjs
+npm run build   # 同上，并额外压缩出 dist/shader.min.js（UMD 压缩版）
 npm test        # 运行 test/unit 单元测试（基于 @oipage/testjs）
 ```
 

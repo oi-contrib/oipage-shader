@@ -12,6 +12,9 @@ describe("Shader global API", () => {
         const list = Shader.langs;
         expect(list.indexOf("html") > -1).toBeTruthy();
         expect(list.indexOf("javascript") > -1).toBeTruthy();
+        expect(list.indexOf("typescript") > -1).toBeTruthy();
+        expect(list.indexOf("tsx") > -1).toBeTruthy();
+        expect(list.indexOf("jsx") > -1).toBeTruthy();
         expect(list.indexOf("python") > -1).toBeTruthy();
         expect(list.indexOf("kotlin") > -1).toBeTruthy();
         expect(list.indexOf("shell") > -1).toBeTruthy();

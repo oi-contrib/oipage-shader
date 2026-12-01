@@ -1,14 +1,14 @@
 {
   "compilerOptions": {
-    "target": "ES5",
-    "module": "ESNext",
-    "moduleResolution": "node",
+    "target": "ES2018",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "strict": false,
     "esModuleInterop": true,
-    "skipLibCheck": true,
+    "skipLibCheck": false,
     "noEmit": true,
     "allowJs": true
   },
-  "include": ["types/**/*.d.ts", "types/**/*.ts"],
+  "include": ["types/**/*.d.ts", "types/**/*.d.cts", "types/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }

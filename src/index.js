@@ -1,7 +1,7 @@
 /**
  * @oipage/shader 入口
  *
- * - 自动注册 11 种内置语言
+ * - 自动注册 14 种内置语言
  * - 暴露 Shader.tokenize / Shader.toHTML / Shader.shader / Shader.registerLangHandler
  * - 提供 PR_* 颜色键常量
  */
@@ -14,6 +14,9 @@ import * as render from "./render.js";
 import html from "./langs/html.js";
 import css from "./langs/css.js";
 import javascript from "./langs/javascript.js";
+import typescript from "./langs/typescript.js";
+import jsx from "./langs/jsx.js";
+import tsx from "./langs/tsx.js";
 import python from "./langs/python.js";
 import json from "./langs/json.js";
 import java from "./langs/java.js";
@@ -23,7 +26,10 @@ import kotlin from "./langs/kotlin.js";
 import shell from "./langs/shell.js";
 import sql from "./langs/sql.js";
 
-const BUILTINS = [html, css, javascript, json, java, go, c, kotlin, shell, sql, python];
+const BUILTINS = [
+    html, css, javascript, typescript, jsx, tsx,
+    json, java, go, c, kotlin, shell, sql, python
+];
 
 function installBuiltin() {
     registry.reset();
